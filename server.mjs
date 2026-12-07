@@ -38,5 +38,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`톡톡! 귤밭 도블 놀이 서버 실행 중: http://127.0.0.1:${PORT}`);
+  console.log(`찾았다 톡! 도블 놀이 서버 실행 중: http://127.0.0.1:${PORT}`);
 });

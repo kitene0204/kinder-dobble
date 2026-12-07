@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <!-- 전자칠판·태블릿에서 두 번 탭했을 때 화면이 확대되지 않도록 설정합니다. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>톡톡! 귤밭 도블 놀이 — 유치원 전자칠판 같은 그림 찾기</title>
+  <title>찾았다 톡! 도블 놀이 — 유치원 전자칠판 같은 그림 찾기</title>
   <meta
     name="description"
     content="유치원·어린이집 전자칠판 앞에서 아이들이 동물, 과일·간식, 탈것, 공룡·자연, 유치원·장난감 등 좋아하는 주제를 골라 두 원형 카드 속 똑같은 그림을 톡! 찾아 누르는 즐거운 도블 웹 게임입니다."
@@ -18,10 +18,10 @@
 
   <!-- Open Graph (카카오톡 / 슬랙 / 링크 공유 미리보기) -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="톡톡! 귤밭 도블 놀이" />
+  <meta property="og:site_name" content="찾았다 톡! 도블 놀이" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:url" content="https://kinder-dobble.vercel.app/" />
-  <meta property="og:title" content="🍊 톡톡! 귤밭 도블 놀이 — 유치원 전자칠판 같은 그림 찾기" />
+  <meta property="og:title" content="🔍 찾았다 톡! 도블 놀이 — 유치원 전자칠판 같은 그림 찾기" />
   <meta
     property="og:description"
     content="동물, 과일·간식, 탈것, 공룡·자연, 유치원·장난감! 좋아하는 주제를 골라 두 원형 카드 속 똑같은 그림을 먼저 찾아 톡! 눌러보세요."
@@ -30,11 +30,11 @@
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="톡톡! 귤밭 도블 놀이 - 유치원 전자칠판 같은 그림 찾기 게임" />
+  <meta property="og:image:alt" content="찾았다 톡! 도블 놀이 - 유치원 전자칠판 같은 그림 찾기 게임" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="🍊 톡톡! 귤밭 도블 놀이" />
+  <meta name="twitter:title" content="🔍 찾았다 톡! 도블 놀이" />
   <meta
     name="twitter:description"
     content="유치원 전자칠판에서 아이들이 좋아하는 주제를 골라 즐기는 도블(같은 그림 찾기) 게임!"
@@ -63,12 +63,12 @@
   <main id="homeScreen" class="home-screen">
     <header class="home-header">
       <div class="home-header-top">
-        <div class="home-badge">🍊 유치원 전자칠판 도블 놀이</div>
+        <div class="home-badge">🏫 유치원 전자칠판 도블 놀이</div>
         <button id="homeThemeToggleBtn" type="button" class="hud-btn btn-theme-mode" aria-label="화면 테마 전환">
           🌙 어둡게
         </button>
       </div>
-      <h1 class="home-title">🍊 톡톡! 귤밭 도블 놀이</h1>
+      <h1 class="home-title">🔍 찾았다 톡! 도블 놀이</h1>
       <p class="home-subtitle">좋아하는 주제를 고르고, 두 동그라미 카드에서 똑같은 그림 하나를 찾아 톡! 눌러요!</p>
     </header>
 
@@ -105,7 +105,7 @@
               <span>어느 카드든 먼저 찾으면 성공!</span>
             </button>
             <button type="button" class="option-pill" data-mode="versus">
-              <strong>🆚 귤팀 vs 잎새팀</strong>
+              <strong>🆚 해님팀 vs 새싹팀</strong>
               <span>내 카드에서 먼저 누르기 대결!</span>
             </button>
           </div>
@@ -114,7 +114,7 @@
     </section>
 
     <footer class="home-footer">
-      <button id="startGameBtn" type="button" class="start-btn">🍊 도블 놀이 시작하기!</button>
+      <button id="startGameBtn" type="button" class="start-btn">🔍 도블 놀이 시작하기!</button>
     </footer>
   </main>
 
@@ -138,11 +138,11 @@
         <!-- 팀 대결 현황 -->
         <div id="hudVersusStats" class="hud-stats hidden">
           <div id="leftScoreBox" class="team-chip team-left is-active">
-            🍊 귤팀 <strong id="leftScoreVal">0점</strong>
+            ☀️ 해님팀 <strong id="leftScoreVal">0점</strong>
           </div>
           <div id="hudVersusRound" class="round-banner">1 / 10판</div>
           <div id="rightScoreBox" class="team-chip team-right is-active">
-            🍃 잎새팀 <strong id="rightScoreVal">0점</strong>
+            🍀 새싹팀 <strong id="rightScoreVal">0점</strong>
           </div>
         </div>
       </div>
@@ -160,7 +160,7 @@
     <main class="dobble-stage">
       <!-- 왼쪽 카드 -->
       <div class="card-lane">
-        <div id="leftCardBadge" class="lane-badge team-left">🍊 왼쪽 카드</div>
+        <div id="leftCardBadge" class="lane-badge team-left">☀️ 왼쪽 카드</div>
         <div id="leftCardDisk" class="dobble-disk" aria-label="왼쪽 도블 카드"></div>
       </div>
 
@@ -172,7 +172,7 @@
 
       <!-- 오른쪽 카드 -->
       <div class="card-lane">
-        <div id="rightCardBadge" class="lane-badge team-right">🍃 오른쪽 카드</div>
+        <div id="rightCardBadge" class="lane-badge team-right">🍀 오른쪽 카드</div>
         <div id="rightCardDisk" class="dobble-disk" aria-label="오른쪽 도블 카드"></div>
       </div>
     </main>

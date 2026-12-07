@@ -1,6 +1,6 @@
 /**
  * js/app.js
- * 「톡톡! 귤밭 도블 놀이」의 전체 화면 전환, 도블 라운드 진행,
+ * 「찾았다 톡! 도블 놀이」의 전체 화면 전환, 도블 라운드 진행,
  * 협동/팀 대결 규칙, 힌트·음성·다크모드 제어를 담당하는 메인 파일입니다.
  */
 
@@ -45,7 +45,7 @@ const state = {
   cooldown: { left: false, right: false }, // 대결 모드 오답 쿨다운
   combo: 0,              // 협동 모드 연속 성공 횟수
   mistakes: 0,           // 협동 모드 오답 횟수
-  scores: { left: 0, right: 0 }, // 대결 모드 점수 (🍊 귤팀 vs 🍃 잎새팀)
+  scores: { left: 0, right: 0 }, // 대결 모드 점수 (☀️ 해님팀 vs 🍀 새싹팀)
 
   nextRoundTimerId: null,
   hintTimerId: null
@@ -170,16 +170,16 @@ function updateHud() {
     el.hudVersusStats.classList.add('hidden');
     el.hudRoundCount.textContent = `${currentDisplayRound} / ${state.totalRounds}판`;
     el.hudComboCount.textContent = `🔥 ${state.combo}`;
-    el.leftCardBadge.textContent = '🍊 왼쪽 카드';
-    el.rightCardBadge.textContent = '🍃 오른쪽 카드';
+    el.leftCardBadge.textContent = '☀️ 왼쪽 카드';
+    el.rightCardBadge.textContent = '🍀 오른쪽 카드';
   } else {
     el.hudCoopStats.classList.add('hidden');
     el.hudVersusStats.classList.remove('hidden');
     el.leftScoreVal.textContent = `${state.scores.left}점`;
     el.rightScoreVal.textContent = `${state.scores.right}점`;
     el.hudVersusRound.textContent = `${currentDisplayRound} / ${state.totalRounds}판`;
-    el.leftCardBadge.textContent = '🍊 귤팀 카드';
-    el.rightCardBadge.textContent = '🍃 잎새팀 카드';
+    el.leftCardBadge.textContent = '☀️ 해님팀 카드';
+    el.rightCardBadge.textContent = '🍀 새싹팀 카드';
   }
 
   el.rightCardDisk.classList.toggle('is-right-team', state.mode === 'versus');
@@ -341,8 +341,8 @@ function handleSymbolTap(side, symbol, buttonEl) {
       state.scores[side] += 1;
       const winningDisk = side === 'left' ? el.leftCardDisk : el.rightCardDisk;
       winningDisk.classList.add('is-won');
-      const teamName = side === 'left' ? '🍊 귤팀' : '🍃 잎새팀';
-      showCheerToast(`${teamName} 정답! ${symbol.emoji} ${symbol.name}!`, 'good');
+      const teamName = side === 'left' ? '☀️ 해님팀' : '🍀 새싹팀';
+      showCheerToast(`${teamName} 찾았다! ${symbol.emoji} ${symbol.name}!`, 'good');
     }
 
     updateHud();
@@ -381,7 +381,7 @@ function handleSymbolTap(side, symbol, buttonEl) {
     state.cooldown[side] = true;
     const diskEl = side === 'left' ? el.leftCardDisk : el.rightCardDisk;
     diskEl.classList.add('is-cooldown');
-    const teamName = side === 'left' ? '🍊 귤팀' : '🍃 잎새팀';
+    const teamName = side === 'left' ? '☀️ 해님팀' : '🍀 새싹팀';
     showCheerToast(`${teamName} 아쉽다! 잠깐 쉬고 다시 찾아봐요!`, 'info');
     setTimeout(() => {
       state.cooldown[side] = false;
@@ -425,7 +425,7 @@ function finishGame() {
     el.winTitle.textContent = '와! 모든 도블을 다 찾았어요!';
     el.winDesc.textContent = `${state.totalRounds}판의 똑같은 그림을 모두 찾아냈어요. 정말 최고예요!`;
     el.winSummary.innerHTML = `
-      <div class="win-stat-chip">🍊 찾은 도블 <strong>${state.totalRounds}판</strong></div>
+      <div class="win-stat-chip">🔍 찾은 도블 <strong>${state.totalRounds}판</strong></div>
       <div class="win-stat-chip">🔥 최고 연속 <strong>${state.combo}연속</strong></div>
     `;
     soundManager.speakKorean('와! 모든 도블을 다 찾았어요! 정말 최고예요!');
@@ -433,23 +433,23 @@ function finishGame() {
     const { left, right } = state.scores;
     if (left > right) {
       el.winEmoji.textContent = '🏆';
-      el.winTitle.textContent = '🍊 귤팀 승리!';
-      el.winDesc.textContent = '귤팀도 잎새팀도 눈이 정말 빠르고 멋졌어요!';
-      soundManager.speakKorean('와! 귤팀이 이겼어요! 모두 정말 잘했어요!');
+      el.winTitle.textContent = '☀️ 해님팀 승리!';
+      el.winDesc.textContent = '해님팀도 새싹팀도 눈이 정말 빠르고 멋졌어요!';
+      soundManager.speakKorean('와! 해님팀이 이겼어요! 모두 정말 잘했어요!');
     } else if (right > left) {
       el.winEmoji.textContent = '🏆';
-      el.winTitle.textContent = '🍃 잎새팀 승리!';
-      el.winDesc.textContent = '잎새팀도 귤팀도 끝까지 정말 잘했어요!';
-      soundManager.speakKorean('와! 잎새팀이 이겼어요! 모두 정말 잘했어요!');
+      el.winTitle.textContent = '🍀 새싹팀 승리!';
+      el.winDesc.textContent = '새싹팀도 해님팀도 끝까지 정말 잘했어요!';
+      soundManager.speakKorean('와! 새싹팀이 이겼어요! 모두 정말 잘했어요!');
     } else {
       el.winEmoji.textContent = '🤝';
       el.winTitle.textContent = '사이좋은 무승부!';
-      el.winDesc.textContent = '귤팀과 잎새팀 모두 똑같이 빠르게 잘 찾았어요!';
+      el.winDesc.textContent = '해님팀과 새싹팀 모두 똑같이 빠르게 잘 찾았어요!';
       soundManager.speakKorean('사이좋은 무승부예요! 모두 최고예요!');
     }
     el.winSummary.innerHTML = `
-      <div class="win-stat-chip team-left">🍊 귤팀 <strong>${left}점</strong></div>
-      <div class="win-stat-chip team-right">🍃 잎새팀 <strong>${right}점</strong></div>
+      <div class="win-stat-chip team-left">☀️ 해님팀 <strong>${left}점</strong></div>
+      <div class="win-stat-chip team-right">🍀 새싹팀 <strong>${right}점</strong></div>
     `;
   }
 
