@@ -351,7 +351,7 @@ function handleSymbolTap(side, symbol, buttonEl) {
     const rect = buttonEl.getBoundingClientRect();
     confettiManager.burstAt(rect.left + rect.width / 2, rect.top + rect.height / 2, 26);
     soundManager.playMatch(state.mode === 'coop' ? state.combo : 1);
-    soundManager.speakKorean(`${symbol.name}! 똑같은 그림을 찾았어요!`);
+    soundManager.speakMatch(symbol.id, symbol.name);
 
     state.nextRoundTimerId = setTimeout(() => {
       state.roundIndex += 1;
@@ -375,7 +375,7 @@ function handleSymbolTap(side, symbol, buttonEl) {
     state.mistakes += 1;
     updateHud();
     showCheerToast(`앗, ${symbol.name}는(은) 한쪽에만 있어요! 다시 찾아볼까요?`, 'info');
-    soundManager.speakKorean(`${symbol.name}`);
+    soundManager.speakWord(symbol.id, symbol.name);
   } else {
     // 팀 대결일 때는 틀린 쪽 카드만 잠깐(0.65초) 쉬게 하고 상대 팀은 계속 찾을 수 있습니다.
     state.cooldown[side] = true;
@@ -428,24 +428,24 @@ function finishGame() {
       <div class="win-stat-chip">🔍 찾은 도블 <strong>${state.totalRounds}판</strong></div>
       <div class="win-stat-chip">🔥 최고 연속 <strong>${state.combo}연속</strong></div>
     `;
-    soundManager.speakKorean('와! 모든 도블을 다 찾았어요! 정말 최고예요!');
+    soundManager.speakPhrase('win_coop', '와! 모든 도블을 다 찾았어요! 정말 최고예요!');
   } else {
     const { left, right } = state.scores;
     if (left > right) {
       el.winEmoji.textContent = '🏆';
       el.winTitle.textContent = '☀️ 해님팀 승리!';
       el.winDesc.textContent = '해님팀도 새싹팀도 눈이 정말 빠르고 멋졌어요!';
-      soundManager.speakKorean('와! 해님팀이 이겼어요! 모두 정말 잘했어요!');
+      soundManager.speakPhrase('win_left', '와! 해님팀이 이겼어요! 모두 정말 잘했어요!');
     } else if (right > left) {
       el.winEmoji.textContent = '🏆';
       el.winTitle.textContent = '🍀 새싹팀 승리!';
       el.winDesc.textContent = '새싹팀도 해님팀도 끝까지 정말 잘했어요!';
-      soundManager.speakKorean('와! 새싹팀이 이겼어요! 모두 정말 잘했어요!');
+      soundManager.speakPhrase('win_right', '와! 새싹팀이 이겼어요! 모두 정말 잘했어요!');
     } else {
       el.winEmoji.textContent = '🤝';
       el.winTitle.textContent = '사이좋은 무승부!';
       el.winDesc.textContent = '해님팀과 새싹팀 모두 똑같이 빠르게 잘 찾았어요!';
-      soundManager.speakKorean('사이좋은 무승부예요! 모두 최고예요!');
+      soundManager.speakPhrase('win_draw', '사이좋은 무승부예요! 모두 최고예요!');
     }
     el.winSummary.innerHTML = `
       <div class="win-stat-chip team-left">☀️ 해님팀 <strong>${left}점</strong></div>
@@ -527,7 +527,7 @@ function bindEvents() {
       soundManager.stopSpeech();
     } else {
       soundManager.playClick();
-      soundManager.speakKorean('음성 읽기가 켜졌어요');
+      soundManager.speakPhrase('tts_on', '귀여운 목소리가 켜졌어요!');
     }
     updateHud();
   });
