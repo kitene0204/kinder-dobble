@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF3E2"/>
+      <stop offset="100%" stop-color="#FFC26F"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#bgGrad)"/>
+  <circle cx="46" cy="58" r="32" fill="#FFFFFF" stroke="#F49D1A" stroke-width="6"/>
+  <circle cx="82" cy="70" r="32" fill="#FFFFFF" stroke="#8E3200" stroke-width="6"/>
+  <!-- 공통 귤 아이콘 강조 -->
+  <circle cx="64" cy="64" r="16" fill="#FFC26F" stroke="#8E3200" stroke-width="3"/>
+  <circle cx="64" cy="66" r="10" fill="#F49D1A"/>
+  <path d="M64 54 C67 49, 73 49, 74 53 C70 56, 66 56, 64 54 Z" fill="#235D28"/>
+  <!-- 작은 도블 심볼 장식 -->
+  <circle cx="34" cy="46" r="6" fill="#FFC26F"/>
+  <circle cx="38" cy="72" r="5" fill="#F49D1A"/>
+  <circle cx="94" cy="56" r="6" fill="#FFC26F"/>
+  <circle cx="88" cy="84" r="5" fill="#8E3200"/>
+</svg>
